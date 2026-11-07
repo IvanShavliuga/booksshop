@@ -28,7 +28,6 @@ const { writeFile, readFile } = fs.promises;
     { id: 21, img: 'telepat.jpg', author: 'Иван Шавлюга', title: 'Телепатия. Проклятие языка', price: 10, sale: 45, likes: 23, desc: 'Графомания в чистом виде' }
   ]  
 export default defineEventHandler(async ({ req }) => {
-// async function index({ category }) {
   const category = req.url.split('/').reverse()[0]
   // const fileData = await readFile(
   //   "./api/books/index.json",
@@ -43,8 +42,7 @@ export default defineEventHandler(async ({ req }) => {
   // );
   // const res = JSON.parse(fileData);
   // return category ? res.filter((el) => el.category === category) : res;
-  return category ? books.filter((el) => el.category === category) : books
-// }
+  return books
 })
 // async function generate() {
 //   const placeholder = [];

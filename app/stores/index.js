@@ -1,8 +1,8 @@
 import { defineStore } from "pinia";
-export const useIndexStore = defineStore("index", {
-  state: () => ({
-    baseimgurl: "https://ivanshavliuga.github.io/simples/photos/booksshop/",
-    slider: [
+export const useIndexStore = defineStore("index",() => {
+  
+   const baseimgurl= "https://ivanshavliuga.github.io/simples/photos/booksshop/"
+   const slider = [
       {
         bg: "banner_1.jpg",
         book: "book_1.jpg",
@@ -24,53 +24,39 @@ export const useIndexStore = defineStore("index", {
         title: "Marathon Baba",
         subtitle: "(The Hare Amber Eyes)",
       },
-    ],
-    user: {
+    ]
+   let user = {
       name: "Alex",
       country: "UK",
       total: 45,
       purchase: [1, 3, 5],
       like: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
       authflag: true,
-    },
-    playlist: [],
-    books: [],
-  }),
-  getters: {
-    playlist: (state) => {
-      return state.playlist;
-    },
-    user: (state) => {
-      return state.user;
-    },
-    books: (state) => {
-      return state.books;
-    },
-    slider: (state) => {
-      return state.slider;
-    },
-    baseimgurl: (state) => {
-      return state.baseimgurl;
-    },
-  },
-  actions: {
-    syncUser() {
+    }
+    let playlist = []
+    let books = []
+   function syncUser() {
       let total = 0;
-      if (this.books.length) {
-        for (let ind = 0; ind < this.user.purchase.length; ind++) {
-          total += this.books[state.user.purchase[ind] - 1].price;
+      if (books.length) {
+        for (let ind = 0; ind < user.purchase.length; ind++) {
+          total += books[state.user.purchase[ind] - 1].price;
         }
       }
-      this.user.total = total;
-    },
-    setUser(user) {
-      this.user = user || null;
-    },
-    syncPlaylist(arr) {
-      this.playlist = arr;
-    },
-    syncBooks(books) {
-      this.books = books || [];
-    },
-  },
+      user.total = total;
+    }
+    function setUser(user) {
+      user = user || null;
+    }
+    function syncPlaylist(arr) {
+      playlist = arr;
+    }
+    function syncBooks(b =  []) {
+      console.log(b)
+      books = [...b]
+      console.log(books)
+    }
+    return {
+      syncBooks, syncPlaylist, setUser, syncUser,
+      user, books, playlist,slider,baseimgurl
+    }
 });

@@ -20,11 +20,12 @@
 <script setup>
 // @ is an alias hto /src
  import {onMounted, ref} from 'vue'  
- 
+ import {useIndexStore} from '@/stores/index.js'
 //  import { useNuxtApp } from 'nuxt/app'
 //  const app = useNuxtApp()
 //  const { fetch } = app
 //  console.log(app)
+const { syncBooks } = useIndexStore()
      const promo = ref( {
         author: "Rick Smolan, Jennifer Erwitt",
         title: "The Human Face of Big Data",
@@ -39,22 +40,19 @@
     //   // ("/api/books/generate");
     // },
      function selCategory(cat) {
-       getBooksQuery(cat);
+       getBooksQuery(cat)
     }
     async function  getBooksQuery(cat = "all") {
-      console.log('enter book', fetch)
       await $fetch(`/api/books${cat !== "all" ? "?category=" + cat : ""}`)
         .then((d) => {
           console.log(d)
-          // this.promo =
-          //   d.filter((el) => el.id === ~~(Math.random() * d.length - 1))[0] ??
-          //   d[0];
+          syncBooks(d)
         }).catch((e)=> new Error(e))
     }
-  onMounted( async() => {
-    console.log('mounted')
+  // onMounted( async() => {
+    // console.log('mounted')
     await getBooksQuery()
-  })
+  // })
 </script>
 <style scoped lang="less">
 @import "../assets/css/style.less";

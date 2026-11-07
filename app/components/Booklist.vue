@@ -1,5 +1,5 @@
 <template>
-  <div v-if="books.length" class="list">
+  <div v-if="books?.length" class="list">
     <Book v-for="(b, k) in books" :key="b.id + k" :book="b" />
   </div>
 </template>
@@ -44,16 +44,10 @@
   }
 }
 </style>
-<script>
-import Book from "@/components/Book.vue";
-export default {
-  components: {
-    Book,
-  },
-  computed: {
-    books() {
-      return []; //this.$store.getters.books
-    },
-  },
-};
+<script setup>
+import { useIndexStore } from '../stores';
+import {computed } from 'vue'
+const store = useIndexStore()
+const books = computed(() => store.books)
+console.log(books, store)
 </script>
