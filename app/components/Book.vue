@@ -12,34 +12,24 @@
     <p class="book__sale" v-if="book.sale">{{ book.sale }}%</p>
   </article>
 </template>
-<script>
-// import {getters} from './../store'
-export default {
-  data() {
-    return {
-      img: "https://ivanshavliuga.github.io/test/booksshop/img/telepat.jpg",
-      title: "Телепатия. Проклятие языка",
-      author: "Иван Шавлюга",
-      price: 10,
-      sale: 45,
-    };
-  },
-  props: {
+<script setup>
+import { useIndexStore } from '../stores';
+import {computed} from 'vue'
+const props =  defineProps( {
     book: {
       type: Object,
       required: true,
     },
-  },
-  created() {
-    this.img = this.$store.getters.baseimgurl + this.book.img;
-  },
-  methods: {
-    toproduct() {
+  })
+  const img = computed(() => {
+    const store = useIndexStore()
+    return store.baseimgurl + props.book.img
+   })
+   function toproduct() {
       // this.$router.push(`/product?title='${this.book.title}'&author='${this.book.author}'`)
       this.$router.push(`/product?id=${this.book.id}`);
-    },
-  },
-};
+    }
+  
 </script>
 <style scoped lang="less">
 @import "../assets/css/style.less";

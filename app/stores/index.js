@@ -1,4 +1,5 @@
 import { defineStore } from "pinia";
+import { ref } from 'vue'
 export const useIndexStore = defineStore("index",() => {
   
    const baseimgurl= "https://ivanshavliuga.github.io/simples/photos/booksshop/"
@@ -34,7 +35,7 @@ export const useIndexStore = defineStore("index",() => {
       authflag: true,
     }
     let playlist = []
-    let books = []
+    const books = ref([])
    function syncUser() {
       let total = 0;
       if (books.length) {
@@ -52,7 +53,7 @@ export const useIndexStore = defineStore("index",() => {
     }
     function syncBooks(b =  []) {
       console.log(b)
-      books = [...b]
+      books.value = [...b]
       console.log(books)
     }
     return {
