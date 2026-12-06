@@ -13,8 +13,9 @@
   </article>
 </template>
 <script setup>
-import { useIndexStore } from '../stores';
+import { useIndexStore } from '../stores'
 import {computed} from 'vue'
+import { useNuxtApp } from 'nuxt/app'
 const props =  defineProps( {
     book: {
       type: Object,
@@ -27,7 +28,7 @@ const props =  defineProps( {
    })
    function toproduct() {
       // this.$router.push(`/product?title='${this.book.title}'&author='${this.book.author}'`)
-      this.$router.push(`/product?id=${this.book.id}`);
+      useNuxtApp().$router.push(`/product?id=${props.book.id}`);
     }
   
 </script>
