@@ -28,7 +28,15 @@ const { writeFile, readFile } = fs.promises;
     { id: 21, img: 'telepat.jpg', author: 'Иван Шавлюга', title: 'Телепатия. Проклятие языка', price: 10, sale: 45, likes: 23, desc: 'Графомания в чистом виде' }
   ]  
 export default defineEventHandler(async ({ req }) => {
-  const category = req.url.split('/').reverse()[0]
+  const q = req.url.split('/').reverse()[0].split('?')[1]?.split('&') ?? []
+  const qobj = {}
+  for (let p of q) {
+    const [f,v] = p.split('=')
+    qobj[f] = v
+  } 
+  if ('showId' in qobj) {
+    return books.filter((el) => el.id === +qobj.showId)[0] ?? null
+  }
   // const fileData = await readFile(
   //   "./api/books/index.json",
   //   { encoding: "utf-8" },
