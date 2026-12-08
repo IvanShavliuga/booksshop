@@ -55,7 +55,7 @@
   </main>
 </template>
 
-<script>
+<script setup>
 // @ is an alias hto /src
 import Header from "@/components/Header.vue";
 import Hello from "@/components/HelloWorld.vue";
@@ -64,23 +64,14 @@ import Pathcomp from "@/components/Pathcomp.vue";
 import Bookbanner from "@/components/Bookbanner.vue";
 import Commentbox from "@/components/Commentbox.vue";
 import Pay from "@/components/pay.vue";
-export default {
-  name: "Home",
-  components: {
-    Header,
-    Hello,
-    Footer,
-    Pathcomp,
-    Bookbanner,
-    Commentbox,
-    Pay,
-  },
-  data() {
-    return {
-      book: null,
-      text: null,
-    };
-  },
+import { ref } from 'vue' 
+import { useNuxtApp} from 'nuxt/app'
+const app = useNuxtApp()
+const { $router } = app
+const  book = ref(null)
+const  text = ref(null)
+const { id } = $router.currentRoute.value.query
+book.value = await $fetch(`/api/books?showId=${id}`)
   /* created () {
     const path = decodeURI(this.$route.fullPath)
     const arr = path.split('id=')
@@ -110,17 +101,7 @@ export default {
       throw e;
     }
   }, */
-  mounted() {
-    console.log("mounted");
-    // setTimeout(() => {
-    // this.$axios.$post("/api/books/show", { id: +this.$route.query.id }).then((d) => {
-    //   this.book = d[0]
-    //   console.log(d)
-    //   this.book.img = 'https://ivanshavliuga.github.io/simples/photos/booksshop/' + d[0].img
-    // })
-    // }, 1000)
-  },
-};
+
 </script>
 <style scoped lang="less">
 @import "../../assets/css/style.less";
