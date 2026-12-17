@@ -68,7 +68,7 @@
       padding: 10px 30px;
       display: block;
       margin: 15px auto;
-      font-size: 24px;
+      font-size: 18px;
       height: 50px;
       color: #ffffff;
       font-weight: bold;

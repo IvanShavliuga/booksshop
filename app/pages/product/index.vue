@@ -8,7 +8,7 @@
         <section class="product__section product__border product__flex">
           <img
             class="product__image"
-            :src="book.img"
+            :src="img "
             :alt="book.author + '-' + book.title"
           />
           <article class="product__block">
@@ -64,6 +64,7 @@ import Pathcomp from "@/components/Pathcomp.vue";
 import Bookbanner from "@/components/Bookbanner.vue";
 import Commentbox from "@/components/Commentbox.vue";
 import Pay from "@/components/pay.vue";
+import { useIndexStore } from '../../stores'
 import { ref } from 'vue' 
 import { useNuxtApp} from 'nuxt/app'
 const app = useNuxtApp()
@@ -72,6 +73,10 @@ const  book = ref(null)
 const  text = ref(null)
 const { id } = $router.currentRoute.value.query
 book.value = await $fetch(`/api/books?showId=${id}`)
+const img = computed(() => {
+    const store = useIndexStore()
+    return store.baseimgurl + book.value.img
+   })
   /* created () {
     const path = decodeURI(this.$route.fullPath)
     const arr = path.split('id=')
