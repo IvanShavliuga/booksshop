@@ -2,13 +2,13 @@
   <main class="product">
     <Hello />
     <Header />
-    <Pathcomp :title="book.title"/>
+    <Pathcomp :title="book.title" />
     <template v-if="book">
       <div class="product__wrapper">
         <section class="product__section product__border product__flex">
           <img
             class="product__image"
-            :src="img "
+            :src="img"
             :alt="book.author + '-' + book.title"
           />
           <article class="product__block">
@@ -64,20 +64,20 @@ import Pathcomp from "@/components/Pathcomp.vue";
 import Bookbanner from "@/components/Bookbanner.vue";
 import Commentbox from "@/components/Commentbox.vue";
 import Pay from "@/components/pay.vue";
-import { useIndexStore } from '../../stores'
-import { ref } from 'vue' 
-import { useNuxtApp} from 'nuxt/app'
-const app = useNuxtApp()
-const { $router } = app
-const  book = ref(null)
-const  text = ref(null)
-const { id } = $router.currentRoute.value.query
-book.value = await $fetch(`/api/books?showId=${id}`)
+import { useIndexStore } from "../../stores";
+import { ref } from "vue";
+import { useNuxtApp } from "nuxt/app";
+const app = useNuxtApp();
+const { $router } = app;
+const book = ref(null);
+const text = ref(null);
+const { id } = $router.currentRoute.value.query;
+book.value = await $fetch(`/api/books?showId=${id}`);
 const img = computed(() => {
-    const store = useIndexStore()
-    return store.baseimgurl + book.value.img
-   })
-  /* created () {
+  const store = useIndexStore();
+  return store.baseimgurl + book.value.img;
+});
+/* created () {
     const path = decodeURI(this.$route.fullPath)
     const arr = path.split('id=')
     let id = -1
@@ -92,7 +92,7 @@ const img = computed(() => {
       
     } 
   },*/
-  /* async fetch() {
+/* async fetch() {
     try {
       await this.$axios.$post("/api/books/show", { id: +this.$route.query.id }).then((d) => {
         this.book = d[0]
@@ -106,7 +106,6 @@ const img = computed(() => {
       throw e;
     }
   }, */
-
 </script>
 <style scoped lang="less">
 @import "../../assets/css/style.less";

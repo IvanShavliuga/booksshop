@@ -13,24 +13,23 @@
   </article>
 </template>
 <script setup>
-import { useIndexStore } from '../stores'
-import {computed} from 'vue'
-import { useNuxtApp } from 'nuxt/app'
-const props =  defineProps( {
-    book: {
-      type: Object,
-      required: true,
-    },
-  })
-  const img = computed(() => {
-    const store = useIndexStore()
-    return store.baseimgurl + props.book.img
-   })
-   function toproduct() {
-      // this.$router.push(`/product?title='${this.book.title}'&author='${this.book.author}'`)
-      useNuxtApp().$router.push(`/product?id=${props.book.id}`);
-    }
-  
+import { useIndexStore } from "../stores";
+import { computed } from "vue";
+import { useNuxtApp } from "nuxt/app";
+const props = defineProps({
+  book: {
+    type: Object,
+    required: true,
+  },
+});
+const img = computed(() => {
+  const store = useIndexStore();
+  return store.baseimgurl + props.book.img;
+});
+function toproduct() {
+  // this.$router.push(`/product?title='${this.book.title}'&author='${this.book.author}'`)
+  useNuxtApp().$router.push(`/product?id=${props.book.id}`);
+}
 </script>
 <style scoped lang="less">
 @import "../assets/css/style.less";

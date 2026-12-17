@@ -25,7 +25,9 @@
               >
             </li>
             <li class="userstatus__userpanel-item">
-              <a class="userstatus__userpanel-link" href="#">{{ userData.name }}</a>
+              <a class="userstatus__userpanel-link" href="#">{{
+                userData.name
+              }}</a>
             </li>
             <li class="userstatus__userpanel-item">
               <a class="userstatus__userpanel-link" href="#"
@@ -67,10 +69,12 @@
 import ib from "./icons/IconBase.vue";
 import user from "./icons/IconUser.vue";
 import devlogo from "./icons/iv2.vue";
-import { useIndexStore } from '../stores'
-import {computed} from 'vue'
-const userData = computed(() => { const s = useIndexStore()
-                          return s.user})
+import { useIndexStore } from "../stores";
+import { computed } from "vue";
+const userData = computed(() => {
+  const s = useIndexStore();
+  return s.user;
+});
 </script>
 <style scoped lang="less">
 @import "../assets/css/style.less";

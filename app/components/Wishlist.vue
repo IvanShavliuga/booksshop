@@ -6,9 +6,9 @@
   </div>
 </template>
 <script setup>
-import { useIndexStore } from '../stores'
-import {computed} from 'vue'
-const user = computed(() => useIndexStore().user)
+import { useIndexStore } from "../stores";
+import { computed } from "vue";
+const user = computed(() => useIndexStore().user);
 </script>
 <style scoped lang="less">
 @import "../assets/css/style.less";

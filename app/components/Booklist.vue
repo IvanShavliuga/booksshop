@@ -45,13 +45,13 @@
 }
 </style>
 <script setup>
-import { useIndexStore } from '../stores';
-import { computed } from 'vue'
+import { useIndexStore } from "../stores";
+import { computed } from "vue";
 // import {storeToRefs} from 'pinia'
 // const { books } = storeToRefs(store)
-const books = computed(() =>{
-  const store = useIndexStore()
-  return store.books
-})
-console.log(books.value)
+const books = computed(() => {
+  const store = useIndexStore();
+  return store.books;
+});
+console.log(books.value);
 </script>
