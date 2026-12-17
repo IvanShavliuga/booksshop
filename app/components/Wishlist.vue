@@ -5,17 +5,10 @@
     <span class="wishlist__title">Wish list</span>
   </div>
 </template>
-<script>
-export default {
-  data() {
-    return {
-      user: {},
-    };
-  },
-  created() {
-    this.user = null; //this.$store.getters.user
-  },
-};
+<script setup>
+import { useIndexStore } from '../stores'
+import {computed} from 'vue'
+const user = computed(() => useIndexStore().user)
 </script>
 <style scoped lang="less">
 @import "../assets/css/style.less";
