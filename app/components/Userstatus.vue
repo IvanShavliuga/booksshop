@@ -1,6 +1,6 @@
 <template>
   <div class="userstatus__topline">
-    <div v-if="user" class="userstatus__wrapper">
+    <div v-if="userData" class="userstatus__wrapper">
       <div class="userstatus__userpanel">
         <div class="userstatus__collapse">
           <input id="userstatus__collapse-toggle" type="checkbox" />
@@ -21,17 +21,19 @@
           <ul class="userstatus__userpanel-list">
             <li class="userstatus__userpanel-item">
               <a class="userstatus__userpanel-link" href="#"
-                >Sign {{ user.auth ? "in" : "out" }}</a
+                >Sign {{ userData.auth ? "in" : "out" }}</a
               >
             </li>
             <li class="userstatus__userpanel-item">
-              <a class="userstatus__userpanel-link" href="#">{{ user.name }}</a>
+              <a class="userstatus__userpanel-link" href="#">{{
+                userData.name
+              }}</a>
             </li>
             <li class="userstatus__userpanel-item">
               <a class="userstatus__userpanel-link" href="#"
                 >Order status
                 <span class="userstatus__userpanel-counter"
-                  >({{ user.purchase.length }})
+                  >({{ userData.purchase.length }})
                 </span>
               </a>
             </li>
@@ -63,26 +65,16 @@
     </div>
   </div>
 </template>
-<script>
+<script setup>
 import ib from "./icons/IconBase.vue";
 import user from "./icons/IconUser.vue";
 import devlogo from "./icons/iv2.vue";
-
-export default {
-  components: {
-    ib,
-    user,
-    devlogo,
-  },
-  data() {
-    return {
-      user: {},
-    };
-  },
-  created() {
-    this.user = null; /// this.$store.getters.user
-  },
-};
+import { useIndexStore } from "../stores";
+import { computed } from "vue";
+const userData = computed(() => {
+  const s = useIndexStore();
+  return s.user;
+});
 </script>
 <style scoped lang="less">
 @import "../assets/css/style.less";

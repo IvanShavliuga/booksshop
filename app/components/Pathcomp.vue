@@ -3,9 +3,11 @@
     <div class="path__wrapper">
       <div class="path__line">
         <span v-for="(p, k) in arr" :key="k">
-          <a class="path__line-link" :href="'/' + p">{{
-            p == "" ? "home" : p
-          }}</a>
+          <a
+            class="path__line-link"
+            :href="k === arr.length - 1 ? '#' : '/' + p"
+            >{{ p == "" ? "home" : p }}</a
+          >
           »
         </span>
       </div>
@@ -14,13 +16,22 @@
 </template>
 <script>
 export default {
+  props: {
+    title: {
+      type: String,
+      default: "",
+    },
+  },
   data() {
     return {
       arr: [],
     };
   },
   mounted() {
-    this.arr = this.$route.fullPath.split("/");
+    this.arr = this.$route.fullPath.split("/").map((e, i, a) => {
+      if (a.length - 1 === i) return this.title;
+      return e;
+    });
   },
 };
 </script>
