@@ -1,11 +1,12 @@
 <template>
   <aside class="bookbanner">
     <h3 class="bookbanner__header">You may also like</h3>
-    <div
+    <a
       class="bookbanner__block"
       v-for="(b, k) in books"
       :key="k"
       :title="b.title"
+      :href="`/product?id=${b.id}`"
     >
       <img
         class="bookbanner__block-image"
@@ -18,13 +19,14 @@
         <p class="bookbanner__block-price">${{ b.price }}</p>
         <button class="bookbanner__block-button">Read more</button>
       </div>
-    </div>
+    </a>
   </aside>
 </template>
 <style scoped lang="less">
 @import "../assets/css/style.less";
 
 .bookbanner {
+  display: block;
   width: 30vw;
   border: 1px solid @bordercolor;
   padding: 0;
@@ -105,12 +107,14 @@
   }
 }
 </style>
-<script>
-export default {
-  data() {
-    return {
-      baseurl: "",
-      books: [
+<script setup>
+import { useIndexStore } from "../stores";
+import { computed, ref } from "vue";
+   const   baseurl= computed(() => {
+  const store = useIndexStore();
+  return store.baseimgurl;
+})
+  const    books = ref([
         {
           id: 0,
           img: "book_1.jpg",
@@ -167,11 +171,5 @@ export default {
           price: 50,
           sale: 30,
         },
-      ],
-    };
-  },
-  created() {
-    // this.baseurl = this.$store.getters.baseimgurl;
-  },
-};
+      ])
 </script>
