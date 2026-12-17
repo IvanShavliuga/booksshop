@@ -2,7 +2,7 @@
   <main class="product">
     <Hello />
     <Header />
-    <Pathcomp />
+    <Pathcomp :title="book.title"/>
     <template v-if="book">
       <div class="product__wrapper">
         <section class="product__section product__border product__flex">
