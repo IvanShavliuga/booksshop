@@ -176,85 +176,79 @@
   top: 120px;
 }
 </style>
-<script>
-export default {
-  data() {
-    return {
-      baseurl: "",
-      selid: 0,
-      selbg: "https://ivanshavliuga.github.io/test/booksshop/img/banner1.jpg",
-      selbook: "https://ivanshavliuga.github.io/test/booksshop/img/book_1.jpg",
-      selauthor: "Lee Child",
-      seltitle: "A Wanted men",
-      selsubtitle: "(Jack Reacher #17)",
-      list: [
-        {
-          bg: "https://ivanshavliuga.github.io/test/booksshop/img/banner_1.jpg",
-          book: "https://ivanshavliuga.github.io/test/booksshop/img/book_1.jpg",
-          author: "Lee Child",
-          title: "A Wanted men",
-          subtitle: "(Jack Reacher #17)",
-        },
-        {
-          bg: "https://ivanshavliuga.github.io/test/booksshop/img/banner_2.jpg",
-          book: "https://ivanshavliuga.github.io/test/booksshop/img/book_2.jpg",
-          author: "Havinder Singh",
-          title: "Can Love You Happy Twice",
-          subtitle: "(The Hare Amber Eyes)",
-        },
-        {
-          bg: "https://ivanshavliuga.github.io/test/booksshop/img/banner_3.jpg",
-          book: "https://ivanshavliuga.github.io/test/booksshop/img/book_3.jpg",
-          author: "Girichi Kundli",
-          title: "Marathon Baba",
-          subtitle: "(The Hare Amber Eyes)",
-        },
-      ],
-    };
+<script setup>
+import { useIndexStore } from "../stores";
+import { computed, ref } from "vue";
+
+const baseurl = computed(() => {
+  const store = useIndexStore();
+  return store.baseimgurl;
+});
+const selid = ref(0);
+const selbg = ref(
+  "https://ivanshavliuga.github.io/simples/photos/booksshop/banner1.jpg",
+);
+const selbook = ref(
+  "https://ivanshavliuga.github.io/simples/photos/booksshop/book_1.jpg",
+);
+const selauthor = ref("Lee Child");
+const seltitle = ref("A Wanted men");
+const selsubtitle = ref("(Jack Reacher #17)");
+const list = ref([
+  {
+    bg: "https://ivanshavliuga.github.io/simples/photos/booksshop/banner_1.jpg",
+    book: "https://ivanshavliuga.github.io/simples/photos/booksshop/book_1.jpg",
+    author: "Lee Child",
+    title: "A Wanted men",
+    subtitle: "(Jack Reacher #17)",
   },
-  methods: {
-    next() {
-      if (this.selid < 2) {
-        this.selid++;
-      } else {
-        this.selid = 0;
-      }
-      this.selbg = this.baseurl + this.list[this.selid].bg;
-      this.selbook = this.baseurl + this.list[this.selid].book;
-      this.selauthor = this.list[this.selid].author;
-      this.seltitle = this.list[this.selid].title;
-      this.selsubtitle = this.list[this.selid].subtitle;
-    },
-    prev() {
-      if (this.selid > 0) {
-        this.selid--;
-      } else {
-        this.selid = 2;
-      }
-      this.selbg = this.list[this.selid].bg;
-      this.selbook = this.list[this.selid].book;
-      this.selauthor = this.list[this.selid].author;
-      this.seltitle = this.list[this.selid].title;
-      this.selsubtitle = this.list[this.selid].subtitle;
-    },
-    autoplay() {
-      setTimeout(() => {
-        this.next();
-      }, 4000);
-    },
+  {
+    bg: "https://ivanshavliuga.github.io/simples/photos/booksshop/banner_2.jpg",
+    book: "https://ivanshavliuga.github.io/simples/photos/booksshop/book_2.jpg",
+    author: "Havinder Singh",
+    title: "Can Love You Happy Twice",
+    subtitle: "(The Hare Amber Eyes)",
   },
-  created: function () {
-    // this.list = this.$store.getters.slider;
-    // this.baseurl = this.$store.getters.baseimgurl;
-    this.selid = 0;
-    this.selbg = this.baseurl + "banner_1.jpg";
-    this.selbook = this.baseurl + "book_1.jpg";
+  {
+    bg: "https://ivanshavliuga.github.io/simples/photos/booksshop/banner_3.jpg",
+    book: "https://ivanshavliuga.github.io/simples/photos/booksshop/book_3.jpg",
+    author: "Girichi Kundli",
+    title: "Marathon Baba",
+    subtitle: "(The Hare Amber Eyes)",
   },
-  mounted: function () {
-    this.autoplay();
-  },
-  updated: function () {
-    this.autoplay();
-  },
-};
+]);
+
+function next() {
+  if (selid.value < 2) {
+    selid.value++;
+  } else {
+    selid.value = 0;
+  }
+  selbg.value =  list.value[selid.value].bg;
+  selbook.value =  list.value[selid.value].book;
+  selauthor.value = list.value[selid.value].author;
+  seltitle.value = list.value[selid.value].title;
+  selsubtitle.value = list.value[selid.value].subtitle;
+}
+function prev() {
+  if (selid.value > 0) {
+    selid.value--;
+  } else {
+    selid.value = 2;
+  }
+  selbg.value = list.value[selid.value].bg;
+  selbook.value = list.value[selid.value].book;
+  selauthor.value = list.value[selid.value].author;
+  seltitle.value = list.value[selid.value].title;
+  selsubtitle.value = list.value[selid.value].subtitle;
+}
+function autoplay() {
+  setTimeout(() => {
+    next();
+  }, 4000);
+}
+selid.value = 0;
+selbg.value = baseurl.value + "banner_1.jpg";
+selbook.value = baseurl.value + "book_1.jpg";
+autoplay();
 </script>
